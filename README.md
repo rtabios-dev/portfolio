@@ -2,7 +2,9 @@
 
 Personal engineering portfolio of **Rolando Tabios** — Full-Stack Ruby on Rails, React, MySQL, and Google Cloud Platform (GCP) developer building Finance & Credit ERP systems, real-time factory monitors, and cloud web applications.
 
+- **Live Portfolio:** [rtabios-dev.github.io/portfolio](https://rtabios-dev.github.io/portfolio/)
 - **GitHub:** [github.com/rtabios-dev](https://github.com/rtabios-dev)
+- **LinkedIn:** [linkedin.com/in/rolando-jr-tabios](https://www.linkedin.com/in/rolando-jr-tabios/)
 - **Email:** [rolandotabiosjrr@gmail.com](mailto:rolandotabiosjrr@gmail.com)
 - **Featured Live Platform:** [cathaydrug.com](https://cathaydrug.com/)
 
