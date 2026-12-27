@@ -1,0 +1,129 @@
+@layer layout {
+  .container {
+    inline-size: min(var(--container-max), calc(100% - (var(--gutter) * 2)));
+    margin-inline: auto;
+  }
+
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+    background-color: rgba(250, 250, 248, 0.92);
+    backdrop-filter: blur(8px);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding-block: 1rem;
+  }
+
+  .section {
+    padding-block: clamp(3.5rem, 6vw, 5.5rem);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .section--hero {
+    padding-block: clamp(3rem, 6vw, 5.25rem);
+  }
+
+  .section--alt {
+    background-color: var(--color-surface-subtle);
+  }
+
+  .section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    margin-block-end: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .section__intro {
+    max-inline-size: 42rem;
+  }
+
+  /* Hero Asymmetric Swiss Grid */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  /* Bento Project Grid */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .project-card {
+    grid-column: span 6;
+  }
+
+  .project-card--featured {
+    grid-column: span 12;
+  }
+
+  /* 3-Tier Tech Stack & AI Grid */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* Two-Lane Engagement Grid (Hiring vs Freelance) */
+  .lane-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* Contact Grid */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .site-footer {
+    padding-block: 2rem;
+    background-color: var(--color-canvas);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid,
+    .stack-grid,
+    .contact-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-card,
+    .project-card--featured {
+      grid-column: span 12;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .lane-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

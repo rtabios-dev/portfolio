@@ -1,0 +1,14 @@
+# macOS & Editor noise
+.DS_Store
+.vscode/
+.idea/
+
+# Raw / legacy media & unused archives (keep only compressed assets/demos/)
+*.mov
+*.zip
+hero-background.mp4
+gemini_generated_video_*.mp4
+assets/hero-*
+assets/raw/
+js/hero.js
+projects/
