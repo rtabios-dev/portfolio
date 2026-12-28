@@ -28,7 +28,7 @@
   }
 
   .section--hero {
-    padding-block: clamp(3rem, 6vw, 5.25rem);
+    padding-block: clamp(2.25rem, 4.5vw, 3.75rem);
   }
 
   .section--alt {
