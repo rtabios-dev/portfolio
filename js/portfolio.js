@@ -470,6 +470,35 @@ if (isoStack) {
   });
 
   isoStack.addEventListener("mouseleave", resetLayer);
+
+  // Subtle 3D perspective mouse tilt (respects reduced motion & pointer type)
+  const stackStage = isoStack.closest(".stack-stage");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (stackStage && !prefersReducedMotion.matches) {
+    let rafId = 0;
+
+    stackStage.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      const rect = stackStage.getBoundingClientRect();
+      const nx = (event.clientX - rect.left) / rect.width - 0.5;
+      const ny = (event.clientY - rect.top) / rect.height - 0.5;
+      const tiltY = (nx * 9).toFixed(2);
+      const tiltX = (-ny * 7).toFixed(2);
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        isoStack.style.setProperty("--tilt-x", `${tiltX}deg`);
+        isoStack.style.setProperty("--tilt-y", `${tiltY}deg`);
+      });
+    });
+
+    stackStage.addEventListener("pointerleave", () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      isoStack.style.setProperty("--tilt-x", "0deg");
+      isoStack.style.setProperty("--tilt-y", "0deg");
+    });
+  }
 }
 
 /* ---------- Copy Email Helper ---------- */

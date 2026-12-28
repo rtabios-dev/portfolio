@@ -311,6 +311,7 @@
     isolation: isolate;
     min-inline-size: 0;
     padding-block: 0.25rem;
+    perspective: 1100px;
   }
 
   .stack-stage__dots {
@@ -331,6 +332,10 @@
     display: block;
     user-select: none;
     overflow: visible;
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
   }
 
   .iso-layer,
@@ -347,7 +352,21 @@
     stroke-dasharray: 4 6;
   }
 
+  .iso-telemetry {
+    pointer-events: none;
+  }
+
+  .iso-ground-shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
   /* Interactive Hover/Click Explode */
+  .iso-svg[data-active] .iso-float,
+  .iso-svg[data-active] .iso-ground-shadow {
+    animation-play-state: paused;
+  }
+
   .iso-svg[data-active="react"] .iso-layer--react {
     transform: translateY(-10px);
   }
@@ -395,7 +414,7 @@
     opacity: 1;
   }
 
-  /* Smooth Page-Load Drop-In Stacking Animation (finishes cleanly into initial state) */
+  /* 1. Page-Load Drop-In + 2. Telemetry Flow + 3. Levitation & Breathing CAD Explode */
   @keyframes isoDropIn {
     0% {
       opacity: 0;
@@ -416,30 +435,117 @@
     }
   }
 
+  @keyframes isoBreathe1 {
+    0%, 100% { transform: translateY(0); }
+    34% { transform: translateY(-4px); }
+    62% { transform: translateY(-10px); }
+  }
+
+  @keyframes isoBreathe2 {
+    0%, 100% { transform: translateY(0); }
+    34% { transform: translateY(-3px); }
+    62% { transform: translateY(-5.5px); }
+  }
+
+  @keyframes isoBreathe3 {
+    0%, 100% { transform: translateY(0); }
+    34% { transform: translateY(-2px); }
+    62% { transform: translateY(-1.5px); }
+  }
+
+  @keyframes isoBreathe4 {
+    0%, 100% { transform: translateY(0); }
+    34% { transform: translateY(-1px); }
+    62% { transform: translateY(2px); }
+  }
+
+  @keyframes isoShadowBreathe {
+    0%, 100% { transform: scale(1); opacity: 0.12; }
+    34% { transform: scale(0.97); opacity: 0.1; }
+    62% { transform: scale(0.94); opacity: 0.085; }
+  }
+
+  @keyframes isoPacketDown {
+    0% { transform: translateY(0); opacity: 0; }
+    12% { opacity: 0.95; }
+    86% { opacity: 0.95; }
+    100% { transform: translateY(206px); opacity: 0; }
+  }
+
+  @keyframes isoPacketUp {
+    0% { transform: translateY(0); opacity: 0; }
+    12% { opacity: 0.95; }
+    86% { opacity: 0.95; }
+    100% { transform: translateY(-206px); opacity: 0; }
+  }
+
+  @keyframes isoPacketSync {
+    0% { transform: translateY(0); opacity: 0; }
+    15% { opacity: 0.72; }
+    85% { opacity: 0.72; }
+    100% { transform: translateY(198px); opacity: 0; }
+  }
+
+  @keyframes isoLedPulse {
+    0%, 100% { opacity: 0.45; }
+    35%, 50% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iso-telemetry {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .iso-drop {
       animation: isoDropIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
-    .iso-drop--4 {
-      animation-delay: 0.08s;
-    }
-
-    .iso-drop--3 {
-      animation-delay: 0.2s;
-    }
-
-    .iso-drop--2 {
-      animation-delay: 0.32s;
-    }
-
-    .iso-drop--1 {
-      animation-delay: 0.44s;
-    }
+    .iso-drop--4 { animation-delay: 0.08s; }
+    .iso-drop--3 { animation-delay: 0.2s; }
+    .iso-drop--2 { animation-delay: 0.32s; }
+    .iso-drop--1 { animation-delay: 0.44s; }
 
     .iso-callout {
       animation: isoFadeIn 0.5s ease-out 0.75s backwards;
     }
+
+    /* Synchronized Levitation + Breathing CAD Explode (starts after drop-in settles) */
+    .iso-float--1 { animation: isoBreathe1 7.2s ease-in-out 1.25s infinite; }
+    .iso-float--2 { animation: isoBreathe2 7.2s ease-in-out 1.33s infinite; }
+    .iso-float--3 { animation: isoBreathe3 7.2s ease-in-out 1.41s infinite; }
+    .iso-float--4 { animation: isoBreathe4 7.2s ease-in-out 1.49s infinite; }
+
+    .iso-ground-shadow {
+      animation: isoShadowBreathe 7.2s ease-in-out 1.25s infinite;
+    }
+
+    /* Live Request / Response Telemetry Packets */
+    .iso-packet--down {
+      opacity: 0;
+      animation: isoPacketDown 3.4s cubic-bezier(0.45, 0, 0.55, 1) 1.15s infinite;
+    }
+
+    .iso-packet--up {
+      opacity: 0;
+      animation: isoPacketUp 3.4s cubic-bezier(0.45, 0, 0.55, 1) 2.85s infinite;
+    }
+
+    .iso-packet--sync {
+      opacity: 0;
+      animation: isoPacketSync 4.4s cubic-bezier(0.45, 0, 0.55, 1) 1.9s infinite;
+    }
+
+    /* Staggered Server Status LEDs & Rails Bar Glow */
+    .iso-led--1  { animation: isoLedPulse 3.4s ease-in-out 1.2s infinite; }
+    .iso-led--1b { animation: isoLedPulse 3.4s ease-in-out 1.45s infinite; }
+    .iso-led--2  { animation: isoLedPulse 3.4s ease-in-out 1.75s infinite; }
+    .iso-rails-bar { animation: isoLedPulse 3.4s ease-in-out 1.65s infinite; }
+    .iso-led--3  { animation: isoLedPulse 3.4s ease-in-out 2.15s infinite; }
+    .iso-led--3b { animation: isoLedPulse 3.4s ease-in-out 2.4s infinite; }
+    .iso-led--4  { animation: isoLedPulse 3.4s ease-in-out 2.65s infinite; }
+    .iso-led--4b { animation: isoLedPulse 3.4s ease-in-out 2.9s infinite; }
   }
 
   /* Filter Toolbar */
