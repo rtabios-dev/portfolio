@@ -423,6 +423,70 @@ if (dialog) {
   }
 }
 
+/* ---------- Interactive 3D Isometric Hero Stack ---------- */
+const isoStack = document.getElementById("hero-iso-stack");
+const stackReadout = document.getElementById("stack-readout");
+const stackMotionToggle = document.getElementById("stack-motion-toggle");
+const stackStage = isoStack?.closest(".stack-stage");
+
+const STACK_LAYER_INFO = {
+  react: "React 18/19 & Native UI — CMS visual builder, public pharma web & live floor monitors",
+  rails: "Rails 8 API & Native Rails — AP/RFP, CRS background ledgers, OSCA/PWD, Claims & CMS",
+  mysql: "MySQL & SQL — relational finance controls, ex-VAT SKU grouping & row-level audit trails",
+  gcp: "GCP Cloud — 2-VM isolation, Cloud SQL, GCS immutable releases, Nginx & Turnstile",
+};
+
+const DEFAULT_STACK_READOUT = "Hover or click any layer to inspect production systems";
+
+if (isoStack && stackReadout) {
+  let lockedLayer = "";
+
+  const activateLayer = (layer) => {
+    if (!STACK_LAYER_INFO[layer]) return;
+    isoStack.dataset.active = layer;
+    stackReadout.textContent = STACK_LAYER_INFO[layer];
+  };
+
+  const resetLayer = () => {
+    if (lockedLayer) {
+      activateLayer(lockedLayer);
+      return;
+    }
+    delete isoStack.dataset.active;
+    stackReadout.textContent = DEFAULT_STACK_READOUT;
+  };
+
+  isoStack.querySelectorAll("[data-stack-layer]").forEach((el) => {
+    const layer = el.dataset.stackLayer;
+    el.addEventListener("mouseenter", () => activateLayer(layer));
+    el.addEventListener("focus", () => activateLayer(layer));
+    el.addEventListener("blur", resetLayer);
+    el.addEventListener("click", () => {
+      lockedLayer = lockedLayer === layer ? "" : layer;
+      if (lockedLayer) {
+        activateLayer(lockedLayer);
+      } else {
+        resetLayer();
+      }
+    });
+    el.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        el.dispatchEvent(new Event("click"));
+      }
+    });
+  });
+
+  isoStack.addEventListener("mouseleave", resetLayer);
+}
+
+if (stackMotionToggle && stackStage) {
+  stackMotionToggle.addEventListener("click", () => {
+    const paused = stackStage.classList.toggle("is-paused");
+    stackMotionToggle.textContent = paused ? "Play" : "Pause";
+  });
+}
+
 /* ---------- Copy Email Helper ---------- */
 const copyEmailBtn = document.getElementById("copy-email-btn");
 const copyFeedback = document.getElementById("copy-feedback");

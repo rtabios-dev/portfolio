@@ -83,33 +83,261 @@
           </div>
         </div>
 
-        <aside class="spec-card" aria-label="Developer technical profile">
-          <div class="spec-card__header">
-            <span>System Profile // TABIOS.DEV</span>
-            <span class="spec-card__badge">PRODUCTION READY</span>
+        <aside class="stack-stage" aria-label="Interactive 3D full-stack architecture">
+          <div class="stack-stage__bar">
+            <span class="stack-stage__label">
+              <span class="stack-stage__dot" aria-hidden="true"></span>
+              STACK ARCHITECTURE // TABIOS.DEV
+            </span>
+            <button type="button" class="motion-toggle" id="stack-motion-toggle">Pause</button>
           </div>
-          <dl class="spec-list">
-            <div class="spec-list__row">
-              <dt>Primary Stack</dt>
-              <dd>Ruby on Rails (Native &amp; API), React, MySQL, SQL</dd>
-            </div>
-            <div class="spec-list__row">
-              <dt>Cloud &amp; Web</dt>
-              <dd>GCP (VMs, Cloud SQL, Cloud Storage), Nginx, Cloudflare</dd>
-            </div>
-            <div class="spec-list__row">
-              <dt>Core Domains</dt>
-              <dd>Finance &amp; Expense Controls, ERP Reconciliation, Real-Time Displays</dd>
-            </div>
-            <div class="spec-list__row">
-              <dt>AI Workflow</dt>
-              <dd>Codex &amp; Antigravity (Architecture, Refactoring, Delivery Velocity)</dd>
-            </div>
-            <div class="spec-list__row">
-              <dt>Availability</dt>
-              <dd>Full-Time Developer Roles · Contract &amp; Freelance Builds</dd>
-            </div>
-          </dl>
+
+          <div class="stack-stage__canvas">
+            <svg id="hero-iso-stack" class="iso-svg" viewBox="0 0 580 390" role="img"
+              aria-label="Animated 3D isometric four-layer stack: React Frontend with TABIOS.DEV T. monogram, Rails Backend, MySQL Database, and GCP Cloud">
+              <defs>
+                <!-- Layer 1: Ceramic White -->
+                <linearGradient id="iso-white-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#efeee9" />
+                </linearGradient>
+                <linearGradient id="iso-white-wall" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#e7e6df" />
+                  <stop offset="48%" stop-color="#d8d6ce" />
+                  <stop offset="52%" stop-color="#c9c6bc" />
+                  <stop offset="100%" stop-color="#b6b3a8" />
+                </linearGradient>
+
+                <!-- Layer 2: Glowing Architectural Emerald (Rails Core) -->
+                <linearGradient id="iso-emerald-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#86efac" />
+                  <stop offset="45%" stop-color="#34d399" />
+                  <stop offset="100%" stop-color="#059669" />
+                </linearGradient>
+                <linearGradient id="iso-emerald-wall" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#34d399" />
+                  <stop offset="48%" stop-color="#10b981" />
+                  <stop offset="52%" stop-color="#059669" />
+                  <stop offset="100%" stop-color="#047857" />
+                </linearGradient>
+
+                <!-- Layer 3: Soft Mint Silver (MySQL) -->
+                <linearGradient id="iso-mint-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f2faf6" />
+                  <stop offset="100%" stop-color="#d4ebe0" />
+                </linearGradient>
+
+                <!-- Layer 4: Matte Obsidian (GCP) -->
+                <linearGradient id="iso-dark-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b3c38" />
+                  <stop offset="100%" stop-color="#151514" />
+                </linearGradient>
+                <linearGradient id="iso-dark-wall" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#272825" />
+                  <stop offset="48%" stop-color="#181816" />
+                  <stop offset="52%" stop-color="#111110" />
+                  <stop offset="100%" stop-color="#080807" />
+                </linearGradient>
+
+                <filter id="iso-shadow" x="-20%" y="-20%" width="140%" height="160%">
+                  <feDropShadow dx="0" dy="11" stdDeviation="8" flood-color="#111110" flood-opacity="0.14" />
+                </filter>
+                <filter id="iso-emerald-glow" x="-25%" y="-25%" width="150%" height="170%">
+                  <feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#059669" flood-opacity="0.28" />
+                </filter>
+              </defs>
+
+              <!-- Subtle Isometric Base Floor Guides -->
+              <g stroke="#d9d6cc" stroke-width="1" stroke-dasharray="4 5" opacity="0.85">
+                <line x1="120" y1="292" x2="290" y2="380" />
+                <line x1="460" y1="292" x2="290" y2="380" />
+              </g>
+
+              <!-- Vertical Animated Alignment Guides -->
+              <g class="iso-guides" stroke="#cfccc2" stroke-width="1.2">
+                <line x1="176" y1="100" x2="176" y2="306" />
+                <line x1="404" y1="100" x2="404" y2="306" />
+                <line x1="290" y1="164" x2="290" y2="368" />
+              </g>
+
+              <!-- Soft Ground Contact Shadow -->
+              <path d="M275,244 Q290,236 305,244 L398,292 Q413,300 398,308 L305,356 Q290,364 275,356 L182,308 Q167,300 182,292 Z"
+                fill="#111110" opacity="0.12" />
+
+              <!-- ==================== LAYER 4: GCP (CLOUD) ==================== -->
+              <g class="iso-layer iso-layer--gcp" data-stack-layer="gcp" tabindex="0" role="button"
+                aria-label="GCP Cloud infrastructure layer">
+                <g class="iso-float iso-float--4" filter="url(#iso-shadow)">
+                  <!-- Rounded extruded wall -->
+                  <path d="M176,288 L176,312 Q176,320 191,328 L275,372 Q290,380 305,372 L389,328 Q404,320 404,312 L404,288 Q404,296 389,304 L305,348 Q290,356 275,348 L191,304 Q176,296 176,288 Z"
+                    fill="url(#iso-dark-wall)" />
+                  <!-- Rounded top surface -->
+                  <path d="M275,236 Q290,228 305,236 L389,280 Q404,288 389,296 L305,340 Q290,348 275,340 L191,296 Q176,288 191,280 Z"
+                    fill="url(#iso-dark-top)" stroke="#4c4d48" stroke-width="1" />
+                  <!-- Server LEDs -->
+                  <circle cx="196" cy="313" r="3" fill="#34d399" class="iso-led iso-led--1" />
+                  <circle cx="207" cy="319" r="3" fill="#34d399" class="iso-led iso-led--2" />
+                  <circle cx="218" cy="325" r="3" fill="#059669" class="iso-led iso-led--3" />
+                  <!-- Side cooling vents -->
+                  <g stroke="#3d3e3a" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="330" y1="338" x2="330" y2="348" />
+                    <line x1="338" y1="334" x2="338" y2="344" />
+                    <line x1="346" y1="330" x2="346" y2="340" />
+                    <line x1="354" y1="326" x2="354" y2="336" />
+                    <line x1="362" y1="322" x2="362" y2="332" />
+                    <line x1="370" y1="318" x2="370" y2="328" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- ==================== LAYER 3: MYSQL (DATABASE) ==================== -->
+              <g class="iso-layer iso-layer--mysql" data-stack-layer="mysql" tabindex="0" role="button"
+                aria-label="MySQL Database layer">
+                <g class="iso-float iso-float--3" filter="url(#iso-shadow)">
+                  <path d="M176,224 L176,248 Q176,256 191,264 L275,308 Q290,316 305,308 L389,264 Q404,256 404,248 L404,224 Q404,232 389,240 L305,284 Q290,292 275,284 L191,240 Q176,232 176,224 Z"
+                    fill="url(#iso-white-wall)" />
+                  <path d="M275,172 Q290,164 305,172 L389,216 Q404,224 389,232 L305,276 Q290,284 275,276 L191,232 Q176,224 191,216 Z"
+                    fill="url(#iso-mint-top)" stroke="#ffffff" stroke-width="1.2" />
+                  <circle cx="196" cy="249" r="3" fill="#047857" class="iso-led iso-led--2" />
+                  <circle cx="207" cy="255" r="3" fill="#6ee7b7" class="iso-led iso-led--3" />
+                  <circle cx="218" cy="261" r="3" fill="#9ca3af" />
+                  <g stroke="#9ca3af" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="330" y1="274" x2="330" y2="284" />
+                    <line x1="338" y1="270" x2="338" y2="280" />
+                    <line x1="346" y1="266" x2="346" y2="276" />
+                    <line x1="354" y1="262" x2="354" y2="272" />
+                    <line x1="362" y1="258" x2="362" y2="268" />
+                    <line x1="370" y1="254" x2="370" y2="264" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- ==================== LAYER 2: RAILS (BACKEND CORE) ==================== -->
+              <g class="iso-layer iso-layer--rails" data-stack-layer="rails" tabindex="0" role="button"
+                aria-label="Ruby on Rails Backend core layer">
+                <g class="iso-float iso-float--2" filter="url(#iso-emerald-glow)">
+                  <path d="M176,160 L176,184 Q176,192 191,200 L275,244 Q290,252 305,244 L389,200 Q404,192 404,184 L404,160 Q404,168 389,176 L305,220 Q290,228 275,220 L191,176 Q176,168 176,160 Z"
+                    fill="url(#iso-emerald-wall)" />
+                  <path d="M275,108 Q290,100 305,108 L389,152 Q404,160 389,168 L305,212 Q290,220 275,212 L191,168 Q176,160 191,152 Z"
+                    fill="url(#iso-emerald-top)" stroke="#d1fae5" stroke-width="1.3" />
+                  <!-- Crisp white status bar -->
+                  <line x1="196" y1="186" x2="234" y2="206" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.92" />
+                  <circle cx="244" cy="211" r="2.6" fill="#ffffff" class="iso-led iso-led--1" />
+                  <!-- Emerald cooling vents -->
+                  <g stroke="#064e3b" stroke-width="2.2" stroke-linecap="round" opacity="0.7">
+                    <line x1="330" y1="210" x2="330" y2="220" />
+                    <line x1="338" y1="206" x2="338" y2="216" />
+                    <line x1="346" y1="202" x2="346" y2="212" />
+                    <line x1="354" y1="198" x2="354" y2="208" />
+                    <line x1="362" y1="194" x2="362" y2="204" />
+                    <line x1="370" y1="190" x2="370" y2="200" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- ==================== LAYER 1: REACT + T. MONOGRAM ==================== -->
+              <g class="iso-layer iso-layer--react" data-stack-layer="react" tabindex="0" role="button"
+                aria-label="React Frontend layer with TABIOS.DEV T. monogram">
+                <g class="iso-float iso-float--1" filter="url(#iso-shadow)">
+                  <path d="M176,96 L176,120 Q176,128 191,136 L275,180 Q290,188 305,180 L389,136 Q404,128 404,120 L404,96 Q404,104 389,112 L305,156 Q290,164 275,156 L191,112 Q176,104 176,96 Z"
+                    fill="url(#iso-white-wall)" />
+                  <path d="M275,44 Q290,36 305,44 L389,88 Q404,96 389,104 L305,148 Q290,156 275,148 L191,104 Q176,96 191,88 Z"
+                    fill="url(#iso-white-top)" stroke="#ffffff" stroke-width="1.3" />
+
+                  <!-- 3D Isometric TABIOS.DEV "T." Monogram -->
+                  <!-- T extrusion shadow -->
+                  <polygon points="274,66 346,103 346,108 331,116 259,79 259,74" fill="#2d2d2a" />
+                  <polygon points="295,86 312,95 312,100 264,125 247,116 247,111" fill="#2d2d2a" />
+                  <!-- T top face -->
+                  <polygon points="274,62 346,99 331,107 259,70" fill="#111110" />
+                  <polygon points="295,82 312,91 264,116 247,107" fill="#111110" />
+                  <!-- 3D Emerald Period Tile -->
+                  <polygon points="306,104 326,114 306,124 286,114" fill="#34d399" />
+                  <polygon points="286,114 306,124 306,131 286,121" fill="#059669" />
+                  <polygon points="306,124 326,114 326,121 306,131" fill="#047857" />
+
+                  <!-- Server LEDs -->
+                  <circle cx="196" cy="121" r="3" fill="#047857" class="iso-led iso-led--3" />
+                  <circle cx="207" cy="127" r="3" fill="#6ee7b7" class="iso-led iso-led--1" />
+                  <circle cx="218" cy="133" r="3" fill="#9ca3af" />
+                  <!-- Side cooling vents -->
+                  <g stroke="#9ca3af" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="330" y1="146" x2="330" y2="156" />
+                    <line x1="338" y1="142" x2="338" y2="152" />
+                    <line x1="346" y1="138" x2="346" y2="148" />
+                    <line x1="354" y1="134" x2="354" y2="144" />
+                    <line x1="362" y1="130" x2="362" y2="140" />
+                    <line x1="370" y1="126" x2="370" y2="136" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- ==================== CALLOUT LABELS + BRAND ICONS ==================== -->
+              <!-- React (Top Left) -->
+              <g class="iso-callout iso-callout--react" data-stack-layer="react">
+                <polyline points="196,121 142,76 34,76" fill="none" stroke="#8a8881" stroke-width="1.2" />
+                <circle cx="196" cy="121" r="4.5" fill="#047857" stroke="#ffffff" stroke-width="1.8" />
+                <!-- React Atom Icon -->
+                <g transform="translate(46, 56)" fill="none" stroke="#0284c7" stroke-width="1.4">
+                  <circle cx="0" cy="0" r="2.2" fill="#0284c7" stroke="none" />
+                  <ellipse rx="10" ry="4" />
+                  <ellipse rx="10" ry="4" transform="rotate(60)" />
+                  <ellipse rx="10" ry="4" transform="rotate(120)" />
+                </g>
+                <text x="64" y="62" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" fill="#111110">React</text>
+                <text x="36" y="95" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="500" fill="#66645e">Frontend</text>
+              </g>
+
+              <!-- Rails (Mid Right) -->
+              <g class="iso-callout iso-callout--rails" data-stack-layer="rails">
+                <polyline points="384,186 436,162 548,162" fill="none" stroke="#047857" stroke-width="1.35" />
+                <circle cx="384" cy="186" r="4.5" fill="#047857" stroke="#ffffff" stroke-width="1.8" />
+                <!-- Rails Track Icon -->
+                <g transform="translate(454, 146)">
+                  <path d="M2,8 Q8,-4 20,-4 L20,2 Q11,2 8,8 Z" fill="#b91c1c" />
+                  <circle cx="4" cy="-1" r="1.4" fill="#b91c1c" />
+                  <circle cx="9" cy="-5" r="1.4" fill="#b91c1c" />
+                  <circle cx="15" cy="-7" r="1.4" fill="#b91c1c" />
+                </g>
+                <text x="482" y="150" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" fill="#047857">Rails</text>
+                <text x="454" y="181" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="500" fill="#065f46">Backend</text>
+              </g>
+
+              <!-- MySQL (Lower Left) -->
+              <g class="iso-callout iso-callout--mysql" data-stack-layer="mysql">
+                <polyline points="196,249 142,208 34,208" fill="none" stroke="#8a8881" stroke-width="1.2" />
+                <circle cx="196" cy="249" r="4.5" fill="#047857" stroke="#ffffff" stroke-width="1.8" />
+                <!-- MySQL Cylinder Icon -->
+                <g transform="translate(38, 180)" fill="none" stroke="#0369a1" stroke-width="1.5">
+                  <ellipse cx="8" cy="4" rx="7" ry="3" />
+                  <path d="M1,4 V14 C1,16 15,16 15,14 V4" />
+                  <path d="M1,9 C1,11 15,11 15,9" />
+                </g>
+                <text x="61" y="195" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" fill="#111110">MySQL</text>
+                <text x="36" y="227" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="500" fill="#66645e">Database</text>
+              </g>
+
+              <!-- GCP (Bottom Right) -->
+              <g class="iso-callout iso-callout--gcp" data-stack-layer="gcp">
+                <polyline points="384,313 436,288 548,288" fill="none" stroke="#8a8881" stroke-width="1.2" />
+                <circle cx="384" cy="313" r="4.5" fill="#047857" stroke="#ffffff" stroke-width="1.8" />
+                <!-- 4-Color Cloud Icon -->
+                <g transform="translate(454, 263)">
+                  <path d="M6,14 H14 A4,4 0 0,0 14,6 A5.5,5.5 0 0,0 4.5,5.5" fill="none" stroke="#ea4335" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M4.5,5.5 A4.5,4.5 0 0,0 5,14 H10" fill="none" stroke="#fbbc05" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M10,14 H14.5 A4,4 0 0,0 16,6.5" fill="none" stroke="#4285f4" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="11" cy="14" r="1.4" fill="#34a853" />
+                </g>
+                <text x="480" y="276" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" fill="#111110">GCP</text>
+                <text x="454" y="307" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="500" fill="#66645e">Cloud</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="stack-stage__footer">
+            <span id="stack-readout" class="stack-stage__readout">Hover or click any layer to inspect production systems</span>
+            <span class="stack-stage__ai">AI · Codex &amp; Antigravity</span>
+          </div>
         </aside>
       </div>
     </section>
