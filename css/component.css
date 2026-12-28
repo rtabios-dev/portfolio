@@ -238,66 +238,23 @@
     background-color: var(--color-surface-subtle);
   }
 
-  /* Hero Right Column: Interactive 3D Isometric Stack Stage */
+  /* Hero Right Column: Open Floating 3D Isometric Stack (No Card Frame) */
   .stack-stage {
-    background-color: var(--color-surface);
-    background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+    position: relative;
+    isolation: isolate;
+    padding-block: 0.25rem;
+  }
+
+  .stack-stage__dots {
+    position: absolute;
+    inset: -1rem;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(var(--color-border-strong) 1.1px, transparent 1.1px);
     background-size: 18px 18px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
-  }
-
-  .stack-stage__bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.75rem 1.1rem;
-    background-color: rgba(243, 242, 238, 0.9);
-    border-block-end: 1px solid var(--color-border);
-  }
-
-  .stack-stage__label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: var(--color-ink-muted);
-    text-transform: uppercase;
-  }
-
-  .stack-stage__dot {
-    inline-size: 0.48rem;
-    block-size: 0.48rem;
-    border-radius: 50%;
-    background-color: var(--color-accent);
-  }
-
-  .motion-toggle {
-    min-block-size: 1.85rem;
-    padding: 0.2rem 0.65rem;
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-surface);
-    color: var(--color-ink-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
-  }
-
-  .motion-toggle:hover {
-    border-color: var(--color-ink);
-    color: var(--color-ink);
-  }
-
-  .stack-stage__canvas {
-    padding: 0.5rem 0.5rem 0.25rem;
+    opacity: 0.65;
+    -webkit-mask-image: radial-gradient(ellipse 64% 64% at 50% 50%, #000 28%, transparent 100%);
+    mask-image: radial-gradient(ellipse 64% 64% at 50% 50%, #000 28%, transparent 100%);
   }
 
   .iso-svg {
@@ -305,6 +262,7 @@
     block-size: auto;
     display: block;
     user-select: none;
+    overflow: visible;
   }
 
   .iso-layer,
@@ -369,90 +327,53 @@
     opacity: 1;
   }
 
-  /* Opt-in GPU-composited motion per WCAG & modern-web-guidance */
-  @keyframes isoFloatTop {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+  /* Smooth Page-Load Drop-In Stacking Animation (finishes cleanly into initial state) */
+  @keyframes isoDropIn {
+    0% {
+      opacity: 0;
+      transform: translateY(-28px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  @keyframes isoFloatMid {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4.5px); }
-  }
-
-  @keyframes isoFloatBase {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-2.5px); }
-  }
-
-  @keyframes isoLedPulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.32; }
-  }
-
-  @keyframes isoGuideDrift {
-    to { stroke-dashoffset: -20; }
+  @keyframes isoFadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .stack-stage:not(.is-paused) .iso-float--1 {
-      animation: isoFloatTop 4.6s ease-in-out infinite;
+    .iso-drop {
+      opacity: 0;
+      animation: isoDropIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .stack-stage:not(.is-paused) .iso-float--2 {
-      animation: isoFloatMid 4.6s ease-in-out 0.35s infinite;
+    .iso-drop--4 {
+      animation-delay: 0.08s;
     }
 
-    .stack-stage:not(.is-paused) .iso-float--3 {
-      animation: isoFloatMid 4.6s ease-in-out 0.7s infinite;
+    .iso-drop--3 {
+      animation-delay: 0.2s;
     }
 
-    .stack-stage:not(.is-paused) .iso-float--4 {
-      animation: isoFloatBase 4.6s ease-in-out 1.05s infinite;
+    .iso-drop--2 {
+      animation-delay: 0.32s;
     }
 
-    .stack-stage:not(.is-paused) .iso-led--1 {
-      animation: isoLedPulse 2.4s ease-in-out infinite;
+    .iso-drop--1 {
+      animation-delay: 0.44s;
     }
 
-    .stack-stage:not(.is-paused) .iso-led--2 {
-      animation: isoLedPulse 2.4s ease-in-out 0.6s infinite;
+    .iso-callout {
+      opacity: 0;
+      animation: isoFadeIn 0.5s ease-out 0.75s forwards;
     }
-
-    .stack-stage:not(.is-paused) .iso-led--3 {
-      animation: isoLedPulse 2.4s ease-in-out 1.2s infinite;
-    }
-
-    .stack-stage:not(.is-paused) .iso-guides {
-      animation: isoGuideDrift 2.2s linear infinite;
-    }
-
-    .stack-stage:not(.is-paused) .stack-stage__dot {
-      animation: isoLedPulse 2.4s ease-in-out infinite;
-    }
-  }
-
-  .stack-stage__footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 0.75rem;
-    padding: 0.8rem 1.1rem;
-    background-color: rgba(250, 250, 248, 0.94);
-    border-block-start: 1px solid var(--color-border);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-  }
-
-  .stack-stage__readout {
-    color: var(--color-ink-secondary);
-  }
-
-  .stack-stage__ai {
-    color: var(--color-accent);
-    font-weight: 700;
-    white-space: nowrap;
   }
 
   /* Filter Toolbar */

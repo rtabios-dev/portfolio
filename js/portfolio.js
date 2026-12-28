@@ -423,28 +423,21 @@ if (dialog) {
   }
 }
 
+/* ---------- Start at Initial Hero on Refresh (unless URL has #hash) ---------- */
+if (!window.location.hash && "scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+}
+
 /* ---------- Interactive 3D Isometric Hero Stack ---------- */
 const isoStack = document.getElementById("hero-iso-stack");
-const stackReadout = document.getElementById("stack-readout");
-const stackMotionToggle = document.getElementById("stack-motion-toggle");
-const stackStage = isoStack?.closest(".stack-stage");
 
-const STACK_LAYER_INFO = {
-  react: "React 18/19 & Native UI — CMS visual builder, public pharma web & live floor monitors",
-  rails: "Rails 8 API & Native Rails — AP/RFP, CRS background ledgers, OSCA/PWD, Claims & CMS",
-  mysql: "MySQL & SQL — relational finance controls, ex-VAT SKU grouping & row-level audit trails",
-  gcp: "GCP Cloud — 2-VM isolation, Cloud SQL, GCS immutable releases, Nginx & Turnstile",
-};
-
-const DEFAULT_STACK_READOUT = "Hover or click any layer to inspect production systems";
-
-if (isoStack && stackReadout) {
+if (isoStack) {
   let lockedLayer = "";
 
   const activateLayer = (layer) => {
-    if (!STACK_LAYER_INFO[layer]) return;
+    if (!layer) return;
     isoStack.dataset.active = layer;
-    stackReadout.textContent = STACK_LAYER_INFO[layer];
   };
 
   const resetLayer = () => {
@@ -453,7 +446,6 @@ if (isoStack && stackReadout) {
       return;
     }
     delete isoStack.dataset.active;
-    stackReadout.textContent = DEFAULT_STACK_READOUT;
   };
 
   isoStack.querySelectorAll("[data-stack-layer]").forEach((el) => {
@@ -478,13 +470,6 @@ if (isoStack && stackReadout) {
   });
 
   isoStack.addEventListener("mouseleave", resetLayer);
-}
-
-if (stackMotionToggle && stackStage) {
-  stackMotionToggle.addEventListener("click", () => {
-    const paused = stackStage.classList.toggle("is-paused");
-    stackMotionToggle.textContent = paused ? "Play" : "Pause";
-  });
 }
 
 /* ---------- Copy Email Helper ---------- */
