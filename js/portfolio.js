@@ -431,13 +431,55 @@ if (!window.location.hash && "scrollRestoration" in history) {
 
 /* ---------- Interactive 3D Isometric Hero Stack ---------- */
 const isoStack = document.getElementById("hero-iso-stack");
+const stackDetail = document.getElementById("stack-detail");
+const stackDetailTag = document.getElementById("stack-detail-tag");
+const stackDetailText = document.getElementById("stack-detail-text");
+
+const STACK_LAYER_INFO = {
+  react: {
+    tag: "React · Frontend",
+    text: "React 18/19 & Native UI — CMS visual builder, public pharma web & live floor monitors",
+  },
+  rails: {
+    tag: "Rails · Backend",
+    text: "Rails 8 API & Native Rails — AP/RFP, CRS background ledgers, OSCA/PWD, Claims & CMS",
+  },
+  mysql: {
+    tag: "MySQL · Database",
+    text: "MySQL & SQL — relational finance controls, ex-VAT SKU grouping & row-level audit trails",
+  },
+  gcp: {
+    tag: "GCP · Cloud",
+    text: "GCP Cloud — 2-VM isolation, Cloud SQL, GCS immutable releases, Nginx & Turnstile",
+  },
+};
+
+const DEFAULT_STACK_DETAIL = {
+  tag: "Stack",
+  text: "Hover or click any layer to inspect production systems",
+};
 
 if (isoStack) {
   let lockedLayer = "";
 
+  const updateDetail = (layer) => {
+    if (!stackDetail || !stackDetailTag || !stackDetailText) return;
+    const info = layer ? STACK_LAYER_INFO[layer] : null;
+    if (info) {
+      stackDetail.dataset.active = "true";
+      stackDetailTag.textContent = info.tag;
+      stackDetailText.textContent = info.text;
+    } else {
+      delete stackDetail.dataset.active;
+      stackDetailTag.textContent = DEFAULT_STACK_DETAIL.tag;
+      stackDetailText.textContent = DEFAULT_STACK_DETAIL.text;
+    }
+  };
+
   const activateLayer = (layer) => {
-    if (!layer) return;
+    if (!STACK_LAYER_INFO[layer]) return;
     isoStack.dataset.active = layer;
+    updateDetail(layer);
   };
 
   const resetLayer = () => {
@@ -446,6 +488,7 @@ if (isoStack) {
       return;
     }
     delete isoStack.dataset.active;
+    updateDetail("");
   };
 
   isoStack.querySelectorAll("[data-stack-layer]").forEach((el) => {
