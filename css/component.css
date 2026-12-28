@@ -238,18 +238,17 @@
     color: var(--color-accent);
   }
 
-  .hero-logistics__live {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--color-accent);
+  .hero-logistics__email {
+    font-size: 0.8125rem;
+    color: var(--color-ink-muted);
     text-decoration: none;
     line-height: 1.35;
+    overflow-wrap: anywhere;
     transition: color 150ms ease;
   }
 
-  .hero-logistics__live:hover {
-    color: var(--color-accent-hover);
+  .hero-logistics__email:hover {
+    color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
