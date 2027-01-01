@@ -1158,6 +1158,47 @@
     background-color: var(--color-canvas);
   }
 
+  .case-dialog__box--accent {
+    border-color: var(--color-accent-border);
+    border-inline-start: 3px solid var(--color-accent);
+    background-color: var(--color-accent-soft);
+  }
+
+  .case-dialog__ownership-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin-block-end: 0.5rem;
+  }
+
+  .case-dialog__ownership-head .case-dialog__section-title {
+    margin-block-end: 0;
+    color: var(--color-accent-hover);
+  }
+
+  .ownership-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.55rem;
+    border: 1px solid var(--color-accent-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--color-accent-hover);
+  }
+
+  .case-dialog__learning {
+    margin-block-start: 0.75rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--color-border);
+    font-size: 0.9rem;
+    color: var(--color-ink);
+  }
+
   .case-dialog__footer {
     display: flex;
     flex-wrap: wrap;
