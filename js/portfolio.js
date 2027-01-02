@@ -223,26 +223,26 @@ const CASE_STUDIES = {
     title: "Christmas Party Live Scoring, Voting & Stage System",
     context: "Collaborative Build · Senior Developer & Cross-Department Event Committee",
     overview:
-      "An internal real-time event scoring, audience QR voting, and stage game web platform built for company Christmas events (Adult Gala Night and Kids Christmas Party), operated from a single Admin control dashboard.",
+      "An internal real-time QR scoring, live voting, and stage game web platform built for company Christmas events (Adult Gala Night and Kids Christmas Party), operated from a single Admin control dashboard.",
     problem:
-      "Previous company events relied on paper judge scorecards, manual spreadsheet tallying, separate PowerPoint decks, and standalone audio players—creating delays between segments, risk of manual calculation errors, bandwagon voting bias, and stretched graphics on ultra-wide stage LED walls.",
+      "Previous company events relied on manual paper tallying, disconnected spreadsheets, separate PowerPoint decks, and standalone audio players—creating delays between segments, risk of manual calculation errors, bandwagon voting bias, and stretched graphics on ultra-wide stage LED walls.",
     ownershipScope: "Collaborative · Senior Dev & Event Committee",
     contribution:
-      "I worked collaboratively with my senior developer and the cross-department event committee to implement the Rails backend views, tablet judge scoring portal, live QR voting/chart updates, interactive game screens, timers, and LED wall display layouts—iterating directly from committee requirements and live rehearsals.",
+      "I worked collaboratively with my senior developer and the cross-department event committee to implement the Rails backend views, live QR scoring and voting chart updates, interactive game screens, timers, and LED wall display layouts—iterating directly from committee requirements and live rehearsals.",
     architecture:
-      "Implemented inside the internal Ruby on Rails and MySQL application with JavaScript-driven live stage updates and Google Sheets vote synchronization. One operator dashboard controls contestant screens, 1-click Adult Gala / Kids Party theming, spoiler-free Pre-Event Test Mode, countdown timers, MP3/MP4 playback, blind alias voting charts, tie-breaker locking, and proportional viewport scaling for both 16:9 projectors and ultra-wide 2688×640 LED walls.",
+      "Implemented inside the internal Ruby on Rails and MySQL application with JavaScript-driven live stage updates and Google Sheets QR scoring/voting synchronization. One operator dashboard controls contestant screens, 1-click Adult Gala / Kids Party theming, spoiler-free Pre-Event Test Mode, countdown timers, MP3/MP4 playback, blind alias live charts, tie-breaker locking, and proportional viewport scaling for both 16:9 projectors and ultra-wide 2688×640 LED walls.",
     highlights: [
-      "Tablet Judge Scoring Portal (1–10 stars) paired with live QR audience voting synced from Google Forms/Sheets",
+      "Live QR scoring and audience mobile voting synced in real time from Google Forms/Sheets",
       "Blind alias codenames during live voting, automated Tie-Breaker Mode locking non-tied rankings, and one-by-one winner reveals",
       "Interactive Stage Games: Decode the Rebus (millisecond 0.000s fastest-answer ranking), Guess the Song, and Guess the Commercial",
       "1-click Pre-Event Test Mode for spoiler-free soundcheck and proportional scaling for 2688×640 panoramic LED walls",
     ],
     challenges:
-      "Coordinating live state changes across judge tablets, audience votes, timers, audio cues, and an ultra-wide 2688×640 LED wall so transitions stayed flicker-free under live event pressure.",
+      "Coordinating live state changes across real-time QR scoring/voting updates, timers, audio cues, and an ultra-wide 2688×640 LED wall so transitions stayed flicker-free under live event pressure.",
     learning:
       "What I learned: How to gather fast-changing requirements from non-technical cross-department stakeholders, design safe rehearsal/test modes for live operations, and build responsive layouts for non-standard ultra-wide screens.",
     impact:
-      "Unified judging, voting, games, timers, and reveals into one maintainable internal platform—eliminating manual score tallying and supporting both the Adult Gala and Kids Christmas Party smoothly.",
+      "Unified live QR scoring, voting, games, timers, and reveals into one maintainable internal platform—eliminating manual score tallying and supporting both the Adult Gala and Kids Christmas Party smoothly.",
     tags: [
       "Ruby on Rails",
       "JavaScript & Media Sync",
