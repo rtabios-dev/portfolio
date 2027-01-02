@@ -250,6 +250,15 @@ const CASE_STUDIES = {
       "MySQL",
       "2688×640 LED Wall UI",
     ],
+    demos: [
+      {
+        label: "01 · Live Stage & Admin Walkthrough",
+        src: "assets/demos/christmas-party-demo.mp4",
+        poster: "assets/demos/christmas-party-poster.jpg",
+        caption:
+          "Christmas Party Live Scoring & Stage System walkthrough: Admin control console, Star of the Night 2026 intro, live QR code voting with blind codenames, silhouette podium reveals, Guess the Song, Guess the Commercial, and Decode the Rebus.",
+      },
+    ],
   },
   "claims-contract": {
     kicker: "Case Study 07 // Finance ERP · Ongoing",
